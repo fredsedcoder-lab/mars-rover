@@ -3,7 +3,7 @@ title: Mars Rover Kata Implementation
 type: feature
 ticket: ''
 created: 2026-11-22
-status: ready-for-dev
+status: built
 baseline_revision: 'd0fb0d1'
 route: oneshot
 route_source: auto
