@@ -4,12 +4,12 @@ type: feature
 ticket: ''
 created: 2026-11-22
 status: ready-for-dev
-baseline_revision: ''
+baseline_revision: 'd0fb0d1'
 route: oneshot
 route_source: auto
 risk: low
-review: ''
-review_source: ''
+review: quick
+review_source: pinned
 lenses_ran: []
 review_loop_iteration: 0
 context: []
@@ -51,7 +51,21 @@ with no dependencies beyond Python standard library.
 
 ## Implementation Notes
 
-Implementing Mars rover kata in Python 3 as a standalone terminal program. No external dependencies beyond the Python standard library. Simple object-oriented design with clear separation of concerns. Includes interactive CLI for testing rover commands.
+Implemented Mars rover kata in Python 3 as a standalone terminal program with no external dependencies. 
+
+**Files created:**
+- `mars_rover.py` -- Core MarsRover class with initialization, turning (L/R), movement (M), and command processing. Includes interactive CLI with error handling and input validation.
+- `test_mars_rover.py` -- Comprehensive test suite with 31 tests covering initialization, turning, movement, command processing, and all I/O matrix scenarios.
+- `quick_test.py` -- Quick sanity check script (removed after verification).
+
+**Design decisions:**
+- Used DIRECTIONS list with index rotation for turning (simple and efficient)
+- DIRECTION_VECTORS dict maps directions to coordinate deltas (clean separation of concerns)
+- Strict input validation: throws ValueError for invalid initialization or commands
+- Whitespace in command strings is silently skipped (lenient for real use, strict for validation)
+- State returned as "x y direction" string format
+
+**All 31 tests pass, all I/O matrix scenarios verified.**
 
 ## Verification
 
